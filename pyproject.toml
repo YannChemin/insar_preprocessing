@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insar_preprocessing"
+version = "0.1.0"
+description = "Sentinel-1 SLC acquisition and ISCE2 preprocessing for InSAR soil moisture"
+readme = "README.md"
+license = {text = "Unlicense"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Yann Chemin", email = "yann.chemin@gmail.com"}
+]
+keywords = [
+    "insar",
+    "sentinel-1",
+    "isce2",
+    "preprocessing",
+    "sar",
+    "remote-sensing",
+    "earth-observation"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: The Unlicense (Unlicense)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Image Processing"
+]
+dependencies = [
+    "numpy>=1.20.0",
+    "gdal>=3.0.0",
+    "requests>=2.25.0",
+    "aiohttp>=3.8.0",
+    "click>=8.0.0",
+    "pyyaml>=5.4.0",
+    "python-dateutil>=2.8.0",
+    "tqdm>=4.60.0",
+    "shapely>=1.8.0",
+    "asf_search>=6.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.20.0",
+    "black>=22.0.0",
+    "isort>=5.10.0",
+    "flake8>=5.0.0",
+    "mypy>=0.990"
+]
+
+[project.scripts]
+insar-preproc = "insar_preprocessing.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/yannchemin/insar_preprocessing"
+Repository = "https://github.com/yannchemin/insar_preprocessing"
+Issues = "https://github.com/yannchemin/insar_preprocessing/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["insar_preprocessing*"]
+
+[tool.setuptools.package-dir]
+insar_preprocessing = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=insar_preprocessing --cov-report=term-missing"
+
+[tool.black]
+line-length = 88
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

@@ -1,0 +1,162 @@
+# InSAR Preprocessing Configuration Example
+# Copy this file and modify for your use case
+
+# =============================================================================
+# Credentials
+# =============================================================================
+# Store credentials securely! Use environment variables or a separate file.
+# Do NOT commit credentials to version control.
+
+credentials:
+  # ASF DAAC (NASA Earthdata)
+  # Register at: https://urs.earthdata.nasa.gov/
+  asf:
+    username: ${ASF_USERNAME}
+    password: ${ASF_PASSWORD}
+
+  # Copernicus Data Space Ecosystem
+  # Register at: https://dataspace.copernicus.eu/
+  copernicus:
+    username: ${CDSE_USERNAME}
+    password: ${CDSE_PASSWORD}
+
+# =============================================================================
+# Search Parameters
+# =============================================================================
+
+search:
+  # Area of Interest (west, south, east, north)
+  bbox: [-3.0, 38.0, -2.0, 39.0]
+
+  # Time range
+  start_date: "2020-01-01"
+  end_date: "2020-12-31"
+
+  # Satellite
+  platform: S1A  # S1A, S1B, or null for both
+
+  # Acquisition mode
+  beam_mode: IW  # IW (Interferometric Wide), EW (Extra Wide), SM (Stripmap)
+
+  # Polarization
+  polarization: VV  # VV, VH, VV+VH, HH, HV, HH+HV
+
+  # Product type
+  product_type: SLC  # SLC (Single Look Complex)
+
+  # Relative orbit (optional - for consistent geometry)
+  relative_orbit: null
+
+# =============================================================================
+# Download Settings
+# =============================================================================
+
+download:
+  # Data source
+  source: asf  # asf or copernicus
+
+  # Parallel downloads
+  parallel: 4
+
+  # Skip existing files
+  skip_existing: true
+
+  # Retry settings
+  max_retries: 3
+  retry_delay: 10  # seconds
+
+  # Bandwidth limit (MB/s, null for unlimited)
+  bandwidth_limit: null
+
+# =============================================================================
+# DEM Settings
+# =============================================================================
+
+dem:
+  # DEM source
+  source: copernicus  # copernicus, srtm, nasadem
+
+  # Resolution
+  resolution: 1arc  # 1arc (~30m) or 3arc (~90m)
+
+  # Buffer around AOI (degrees)
+  buffer: 0.5
+
+# =============================================================================
+# ISCE2 Processing Settings
+# =============================================================================
+
+isce2:
+  # Reference date selection
+  reference: auto  # auto, or specific date (YYYYMMDD)
+
+  # Network settings
+  num_connections: 3  # Connections per secondary
+
+  # Multi-looking
+  azimuth_looks: 3
+  range_looks: 9
+
+  # Filter
+  filter_strength: 0.5
+
+  # Coregistration
+  coregistration:
+    method: geometry  # geometry or amplitude
+    num_overlap_connections: 3
+
+  # Unwrapping (optional)
+  unwrap: false
+  unwrap_method: snaphu
+
+  # Parallel processing
+  num_workers: 4
+
+  # GPU acceleration (if available)
+  use_gpu: false
+
+# =============================================================================
+# Output Settings
+# =============================================================================
+
+output:
+  # Base directory
+  base_dir: ./preprocessing_output
+
+  # Subdirectories (relative to base_dir)
+  slc_dir: SLCs
+  dem_dir: DEM
+  orbit_dir: orbits
+  isce_dir: coregistered
+  geotiff_dir: geotiff_stack
+
+# =============================================================================
+# GeoTIFF Conversion
+# =============================================================================
+
+conversion:
+  # Output type
+  output_type: complex  # complex, amplitude, phase
+
+  # Multi-looking (should match ISCE2 settings)
+  multi_look: true
+  looks_azimuth: 3
+  looks_range: 9
+
+  # Compression
+  compression: LZW  # LZW, DEFLATE, PACKBITS, NONE
+
+  # Tile size
+  tile_size: 512
+
+  # BigTIFF for large files
+  bigtiff: auto  # auto, yes, no
+
+# =============================================================================
+# Logging
+# =============================================================================
+
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: preprocessing.log
+  console: true
