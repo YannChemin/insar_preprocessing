@@ -16,7 +16,7 @@ with open(os.path.join(here, 'requirements.txt'), encoding='utf-8') as f:
     ]
 
 setup(
-    name='insar-preprocessing',
+    name='insar_preprocessing',
     version='1.0.0',
     author='Yann Chemin',
     author_email='dr.yann.chemin@gmail.com',
@@ -42,7 +42,7 @@ setup(
     install_requires=requirements,
     entry_points={
         'console_scripts': [
-            'insar-preproc=insar_preprocessing.cli:main',
+            'insar-preproc=insar_preprocessing.cli:cli',
         ],
     },
 )
